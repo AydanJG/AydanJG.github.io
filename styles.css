@@ -1145,6 +1145,34 @@ textarea:focus-visible {
   color: #e8975f;
 }
 
+/* Toxic Flow: trading-terminal teal on white. The light accent is darkened
+   to clear AA on white at body sizes. */
+.featured-project.theme-toxicflow {
+  --accent: #0f766e;
+  --accent-alt: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.10);
+  --on-accent: #ffffff;
+  --border: rgba(15, 118, 110, 0.16);
+  --border-strong: rgba(15, 118, 110, 0.28);
+  --surface-2: rgba(20, 184, 166, 0.05);
+  background: linear-gradient(158deg, #ffffff, #f2fbf9);
+}
+
+.featured-project.theme-toxicflow::after {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16), transparent 68%);
+}
+
+:root[data-theme='dark'] .featured-project.theme-toxicflow {
+  --accent: #2dd4bf;
+  --accent-alt: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.18);
+  --on-accent: #04181a;
+  --border: rgba(45, 212, 191, 0.18);
+  --border-strong: rgba(45, 212, 191, 0.30);
+  --surface-2: rgba(20, 184, 166, 0.09);
+  background: linear-gradient(158deg, #132322, #0f1c1b);
+}
+
 /* LiveDance — violet on white. */
 .featured-project.theme-livedance {
   --accent: #6d28d9;

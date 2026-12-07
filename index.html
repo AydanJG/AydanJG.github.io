@@ -323,6 +323,141 @@
 
       </article>
 
+      <!-- Toxic Flow -->
+      <article class="featured-project theme-toxicflow reveal" id="toxicflow">
+        <div class="featured-project-header">
+          <p class="eyebrow">Cornell Data Science · Quant Finance · Fall 2026</p>
+          <div class="featured-title-row">
+            <h2>Toxic Flow</h2>
+            <span class="status-chip">Open source</span>
+          </div>
+          <p class="featured-subtitle">
+            A market microstructure study of adverse selection on passive limit orders, using 12 hours of
+            order-by-order (Level 3) data from the Kraken crypto exchange.
+          </p>
+        </div>
+
+        <div class="featured-project-body">
+          <div class="featured-project-details">
+            <p class="featured-lead">
+              If you post limit orders at the best bid or ask, do you actually earn the quoted spread? We found that
+              you don't. A simple join-the-best market maker loses about 0.6 bps per fill on BTC/USD and 0.9 bps on
+              ETH/USD, because you tend to get filled right before the price moves through you. Standard naive
+              backtests hide most of that cost. I built the order book engine underneath the study.
+            </p>
+
+            <div class="featured-tags">
+              <span>Python</span>
+              <span>NumPy</span>
+              <span>pandas</span>
+              <span>scikit-learn</span>
+              <span>pytest</span>
+              <span>Kraken WebSocket v2</span>
+              <span>Market microstructure</span>
+            </div>
+
+            <div class="featured-columns">
+              <div class="featured-block">
+                <h3>What I built</h3>
+                <ul>
+                  <li>The point-in-time book query library: the exact order book and every order's queue position at any instant, which the simulator and markout study read from.</li>
+                  <li>A strict as-of rule, so a query at time t only sees events up to t. No lookahead bias.</li>
+                  <li>Queue priority rules (size cuts keep their place, size increases go to the back) verified against exchange checksums with 0 failures on 9,844 messages.</li>
+                  <li>Integer tick arithmetic and checkpoints every 500 messages, for about 0.5 ms per historical query.</li>
+                  <li>The first markout curve analysis: PnL split, breakeven horizon, loss concentration, and queue-aware vs naive fills. It later became part of the team's study pipeline.</li>
+                </ul>
+              </div>
+              <div class="featured-block">
+                <h3>What the team found</h3>
+                <ul>
+                  <li>Net per fill is already negative at 10 ms, the shortest horizon measured, so there is no breakeven.</li>
+                  <li>On BTC, naive fills understate adverse selection by 2.4&times; and overstate the fill rate by 27%. Both come from handing you the harmless fills that orders ahead of you would have taken.</li>
+                  <li>Queue-aware simulated fills are statistically indistinguishable from real maker fills at 1 s.</li>
+                  <li>Losses are concentrated: the worst 7&ndash;15% of fills carry half the cost.</li>
+                  <li>A gradient-boosting model flags toxic fills 100 ms ahead, with walk-forward validation and a leakage test.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="featured-metrics">
+              <div class="featured-metric">
+                <p class="metric-value">2.4&times; understated</p>
+                <p class="metric-label">Adverse selection under naive backtests (BTC)</p>
+              </div>
+              <div class="featured-metric">
+                <p class="metric-value">&gt;99% match</p>
+                <p class="metric-label">Simulated vs real fill timing, 20K+ orders</p>
+              </div>
+              <div class="featured-metric">
+                <p class="metric-value">AUC 0.68 vs 0.59</p>
+                <p class="metric-label">Toxic-fill model vs baseline, out of sample</p>
+              </div>
+            </div>
+
+            <div class="featured-actions">
+              <a class="btn-ghost" href="https://github.com/CornellDataScience/toxic-flow" target="_blank" rel="noopener">
+                GitHub repo
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.303-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .32.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+            </div>
+            <p class="featured-note">
+              A six-person team. The simulator, shadow validation, study pipeline and ML model were team efforts;
+              the book query engine and the original markout analysis are mine.
+            </p>
+          </div>
+
+          <div class="featured-project-media">
+            <figure class="arch">
+              <figcaption class="arch-title">Pipeline</figcaption>
+              <div class="arch-perimeter">
+                <p class="arch-perimeter-label">make report · byte-identical rebuild</p>
+
+                <p class="arch-tier-label">Data</p>
+                <div class="arch-node">
+                  <b>Collect</b>
+                  <span>Kraken L2, L3 and trades over WebSocket</span>
+                </div>
+                <div class="arch-node">
+                  <b>Validate</b>
+                  <span>CRC32 checksums · 99.7% of time valid</span>
+                </div>
+                <div class="arch-node">
+                  <b>Event log</b>
+                  <span>Every order event, matched to its trade</span>
+                </div>
+
+                <p class="arch-link" aria-hidden="true">↓ &nbsp;as-of time t, no lookahead</p>
+
+                <div class="arch-node is-accent">
+                  <b>Book query</b>
+                  <span>Exact book and queue at any instant</span>
+                </div>
+
+                <p class="arch-link" aria-hidden="true">↓ &nbsp;queue ahead, mid, spread</p>
+
+                <p class="arch-tier-label">Analysis</p>
+                <div class="arch-node">
+                  <b>Simulate</b>
+                  <span>Queue-aware and naive fills · 86K placements</span>
+                </div>
+                <div class="arch-node">
+                  <b>Study</b>
+                  <span>Markouts with block-bootstrap CIs</span>
+                </div>
+                <div class="arch-node">
+                  <b>Predict</b>
+                  <span>Gradient boosting, 15 pre-fill features</span>
+                </div>
+              </div>
+            </figure>
+            <div class="featured-callout">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 9 4 4 3-3 5 6"/></svg>
+              The fills you get are often the ones you least wanted.
+            </div>
+          </div>
+        </div>
+      </article>
+
       <!-- Nitch -->
       <article class="featured-project theme-nitch reveal" id="nitch">
         <div class="featured-project-header">
